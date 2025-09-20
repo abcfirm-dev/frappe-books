@@ -16,14 +16,17 @@ import {
 import { autoUpdater } from 'electron-updater';
 import fs from 'fs';
 import path from 'path';
+import { getBranding } from 'branding/runtime.js';
 import registerAppLifecycleListeners from './main/registerAppLifecycleListeners';
 import registerAutoUpdaterListeners from './main/registerAutoUpdaterListeners';
 import registerIpcMainActionListeners from './main/registerIpcMainActionListeners';
 import registerIpcMainMessageListeners from './main/registerIpcMainMessageListeners';
 import registerProcessListeners from './main/registerProcessListeners';
 
+const brand = getBranding();
+
 export class Main {
-  title = 'Frappe Books';
+  title = brand.productName;
   icon: string;
 
   winURL = '';
@@ -44,6 +47,10 @@ export class Main {
 
     if (this.isDevelopment) {
       autoUpdater.logger = console;
+    }
+
+    if (app.name !== brand.productName) {
+      app.setName(brand.productName);
     }
 
     // https://github.com/electron-userland/electron-builder/issues/4987

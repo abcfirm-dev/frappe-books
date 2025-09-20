@@ -1,0 +1,75 @@
+{
+  "configVersion": 1,
+  "defaultProfileId": "frappe-books",
+  "reseller": {
+    "name": "Frappe Technologies Pvt. Ltd.",
+    "website": "https://frappe.io",
+    "supportEmail": "hello@frappe.io"
+  },
+  "profiles": {
+    "frappe-books": {
+      "label": "Frappe Books",
+      "productName": "Frappe Books",
+      "shortName": "Books",
+      "companyName": "Frappe Books",
+      "publisherName": "Frappe Technologies Pvt. Ltd.",
+      "appId": "io.frappe.books",
+      "artifactName": "${productName}-v${version}-${os}-${arch}.${ext}",
+      "homepage": "https://frappe.io/books",
+      "supportEmail": "hello@frappe.io",
+      "dbFolderName": "Frappe Books",
+      "softwareName": "Frappe Books",
+      "copy": {
+        "welcomeHeadline": "Welcome to ${productName}",
+        "demoCtaDescription": "Create a demo company to try out ${productName}",
+        "fileAccessDenied": "${productName} does not have access to the selected file: ${filePath}",
+        "closeAndTryManual": "Close ${productName} and try manually.",
+        "reloadPrompt": "Reload ${productName}?",
+        "updateRestartMessage": "Restart ${productName} to install update?",
+        "globalShortcutsDescription": "Applicable anywhere in ${productName}"
+      },
+      "colors": {
+        "primary": "#2563eb",
+        "accent": "#6366f1",
+        "neutral": "#475569"
+      }
+    },
+    "non-profit-rotary": {
+      "label": "Rotary Clubs (Non-Profit)",
+      "productName": "Rotary Ledger",
+      "shortName": "Rotary Ledger",
+      "companyName": "Rotary Ledger",
+      "publisherName": "Acme Reseller Ltd.",
+      "appId": "com.acme.rotaryledger",
+      "artifactName": "${productName}-v${version}-${os}-${arch}.${ext}",
+      "homepage": "https://acme.example/nonprofit",
+      "supportEmail": "support@acme.example",
+      "dbFolderName": "Rotary Ledger",
+      "softwareName": "Rotary Ledger",
+      "industry": {
+        "vertical": "Non-Profit",
+        "segment": "Rotary Clubs",
+        "description": "Tailored defaults for Rotary Club treasurers: pledge tracking, fund accounting, and volunteer reimbursements."
+      },
+      "copy": {
+        "welcomeHeadline": "Welcome Rotary Club Treasurers",
+        "demoCtaDescription": "Spin up a sample Rotary club to explore Rotary Ledger",
+        "fileAccessDenied": "${productName} could not open the selected file: ${filePath}",
+        "closeAndTryManual": "Close ${productName} and retry manually.",
+        "reloadPrompt": "Reload ${productName} to apply Rotary settings?",
+        "updateRestartMessage": "Restart ${productName} to apply the latest improvements.",
+        "globalShortcutsDescription": "Applicable anywhere in ${productName}"
+      },
+      "colors": {
+        "primary": "#0a4da2",
+        "accent": "#f7a81b",
+        "neutral": "#1f2933"
+      },
+      "assets": {
+        "logoLight": "branding/assets/rotary/logo-light.png",
+        "logoDark": "branding/assets/rotary/logo-dark.png",
+        "icon": "branding/assets/rotary/icon.png"
+      }
+    }
+  }
+}

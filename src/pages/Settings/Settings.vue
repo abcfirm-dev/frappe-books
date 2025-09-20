@@ -93,6 +93,7 @@ import { getErrorMessage } from 'src/utils';
 import { evaluateHidden } from 'src/utils/doc';
 import { shortcutsKey } from 'src/utils/injectionKeys';
 import { showDialog } from 'src/utils/interactive';
+import { resolveBrandCopy } from 'src/utils/branding';
 import { docsPathMap } from 'src/utils/misc';
 import { docsPathRef } from 'src/utils/refs';
 import { UIGroupedFields } from 'src/utils/types';
@@ -255,7 +256,10 @@ export default defineComponent({
 
       this.update();
       await showDialog({
-        title: this.t`Reload Frappe Books?`,
+        title: resolveBrandCopy(
+          'reloadPrompt',
+          (tokens) => this.t`Reload ${tokens.productName}?`
+        ),
         detail: this.t`Changes made to settings will be visible on reload.`,
         type: 'info',
         buttons: [

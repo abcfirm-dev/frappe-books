@@ -75,6 +75,7 @@ import {
   updateERPNSyncSettings,
 } from './utils/erpnextSync';
 import { ERPNextSyncSettings } from 'models/baseModels/ERPNextSyncSettings/ERPNextSyncSettings';
+import { resolveBrandCopy } from './utils/branding';
 
 enum Screen {
   Desk = 'Desk',
@@ -185,8 +186,12 @@ export default defineComponent({
         await showDialog({
           title: this.t`Cannot open file`,
           type: 'error',
-          detail: this
-            .t`Frappe Books does not have access to the selected file: ${filePath}`,
+          detail: resolveBrandCopy(
+            'fileAccessDenied',
+            (tokens) =>
+              this.t`${tokens.productName} does not have access to the selected file: ${tokens.filePath}`,
+            { filePath }
+          ),
         });
 
         fyo.config.set('lastSelectedFilePath', null);

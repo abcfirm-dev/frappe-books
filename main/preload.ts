@@ -5,6 +5,8 @@ import type {
   SaveDialogReturnValue,
 } from 'electron';
 import { contextBridge, ipcRenderer } from 'electron';
+import getBranding from 'branding/runtime.js';
+import type { BrandingRuntimeConfig } from 'branding/runtime.js';
 import type { ConfigMap } from 'fyo/core/types';
 import config from 'utils/config';
 import type { DatabaseMethod } from 'utils/db/types';
@@ -277,5 +279,8 @@ const ipc = {
   },
 } as const;
 
+const branding: BrandingRuntimeConfig = getBranding();
+
 contextBridge.exposeInMainWorld('ipc', ipc);
+contextBridge.exposeInMainWorld('branding', branding);
 export type IPC = typeof ipc;

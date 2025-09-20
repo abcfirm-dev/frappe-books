@@ -49,6 +49,7 @@
 </template>
 <script lang="ts">
 import { t } from 'fyo';
+import { resolveBrandCopy } from 'src/utils/branding';
 import { ShortcutKey } from 'src/utils/ui';
 import { defineComponent } from 'vue';
 import FormHeader from './FormHeader.vue';
@@ -67,10 +68,14 @@ export default defineComponent({
     return { groups: [] } as { groups: Group[] };
   },
   mounted() {
+    const globalDescription = resolveBrandCopy(
+      'globalShortcutsDescription',
+      (tokens) => t`Applicable anywhere in ${tokens.productName}`
+    );
     this.groups = [
       {
         label: t`Global`,
-        description: t`Applicable anywhere in Frappe Books`,
+        description: globalDescription,
         collapsed: false,
         shortcuts: [
           {

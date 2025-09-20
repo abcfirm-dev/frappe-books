@@ -1,6 +1,7 @@
 // App is tagged with a .mjs extension to allow
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { getBranding } from './branding/runtime.js';
 
 /**
  * electron-builder doesn't look for the APPLE_TEAM_ID environment variable for some reason.
@@ -14,15 +15,20 @@ const root = dirname; // redundant, but is meant to keep with the previous line
 const buildDirPath = path.join(root, 'dist_electron', 'build');
 const packageDirPath = path.join(root, 'dist_electron', 'bundled');
 
+const branding = getBranding();
+const artifactName =
+  branding.artifactName ?? '${productName}-v${version}-${os}-${arch}.${ext}';
+
 const frappeBooksConfig = {
-  productName: 'Frappe Books',
-  appId: 'io.frappe.books',
-  artifactName: '${productName}-v${version}-${os}-${arch}.${ext}',
+  productName: branding.productName,
+  appId: branding.appId,
+  artifactName,
   asarUnpack: '**/*.node',
   extraResources: [
     { from: 'log_creds.txt', to: '../creds/log_creds.txt' },
     { from: 'translations', to: '../translations' },
     { from: 'templates', to: '../templates' },
+    { from: 'branding', to: '../branding' },
   ],
   files: '**',
   extends: null,
@@ -46,7 +52,10 @@ const frappeBooksConfig = {
     publish: ['github'],
   },
   win: {
-    publisherName: 'Frappe Technologies Pvt. Ltd.',
+    publisherName:
+      branding.publisherName ??
+      branding.companyName ??
+      branding.productName,
     artifactName: '${productName}-v${version}-windows-${arch}.${ext}',
     signDlls: true,
     icon: 'build/icon.ico',

@@ -19,11 +19,17 @@
       "
       style="height: 700px"
     >
-      <!-- Welcome to Frappe Books -->
+      <!-- Welcome Banner -->
       <div class="px-4 py-4">
         <h1 class="text-2xl font-semibold select-none dark:text-gray-25">
-          {{ t`Welcome to Frappe Books` }}
+          {{ welcomeHeadline }}
         </h1>
+        <p
+          v-if="industryDescription"
+          class="text-gray-700 dark:text-gray-300 text-sm mt-1 select-none"
+        >
+          {{ industryDescription }}
+        </p>
         <p class="text-gray-600 dark:text-gray-400 text-base select-none">
           {{
             t`Create a new company or select an existing one from your computer`
@@ -126,7 +132,7 @@
             {{ t`Create Demo` }}
           </p>
           <p class="text-sm text-gray-600 dark:text-gray-400">
-            {{ t`Create a demo company to try out Frappe Books` }}
+            {{ demoPitch }}
           </p>
         </div>
       </div>
@@ -317,6 +323,7 @@ import FeatherIcon from 'src/components/FeatherIcon.vue';
 import Loading from 'src/components/Loading.vue';
 import Modal from 'src/components/Modal.vue';
 import { fyo } from 'src/initFyo';
+import { resolveBrandCopy } from 'src/utils/branding';
 import { showDialog } from 'src/utils/interactive';
 import { updateConfigFiles } from 'src/utils/misc';
 import { deleteDb, getSavePath, getSelectedFilePath } from 'src/utils/ui';
@@ -351,6 +358,21 @@ export default defineComponent({
       loadingDatabase: boolean;
       files: ConfigFilesWithModified[];
     };
+  },
+  computed: {
+    welcomeHeadline(): string {
+      return resolveBrandCopy('welcomeHeadline', (tokens) =>
+        this.t`Welcome to ${tokens.productName}`
+      );
+    },
+    demoPitch(): string {
+      return resolveBrandCopy('demoCtaDescription', (tokens) =>
+        this.t`Create a demo company to try out ${tokens.productName}`
+      );
+    },
+    industryDescription(): string | null {
+      return this.branding?.industry?.description ?? null;
+    },
   },
   async mounted() {
     await this.setFiles();

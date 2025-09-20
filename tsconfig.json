@@ -12,21 +12,51 @@
     "allowSyntheticDefaultImports": true,
     "resolveJsonModule": true,
     "sourceMap": true,
-    "types": ["webpack-env"],
+    "types": [
+      "webpack-env"
+    ],
     "baseUrl": ".",
     "paths": {
-      "src/*": ["src/*"],
-      "schemas/*": ["schemas/*"],
-      "main/*": ["main/*"],
-      "backend/*": ["backend/*"],
-      "regional/*": ["regional/*"],
-      "fixtures/*": ["fixtures/*"],
-      "reports/*": ["reports/*"],
-      "models/*": ["models/*"],
-      "utils/*": ["utils/*"],
-      "dummy/*": ["dummy/*"]
+      "src/*": [
+        "src/*"
+      ],
+      "schemas/*": [
+        "schemas/*"
+      ],
+      "main/*": [
+        "main/*"
+      ],
+      "backend/*": [
+        "backend/*"
+      ],
+      "regional/*": [
+        "regional/*"
+      ],
+      "fixtures/*": [
+        "fixtures/*"
+      ],
+      "reports/*": [
+        "reports/*"
+      ],
+      "models/*": [
+        "models/*"
+      ],
+      "utils/*": [
+        "utils/*"
+      ],
+      "dummy/*": [
+        "dummy/*"
+      ],
+      "branding/*": [
+        "branding/*"
+      ]
     },
-    "lib": ["esnext", "dom", "dom.iterable", "scripthost"]
+    "lib": [
+      "esnext",
+      "dom",
+      "dom.iterable",
+      "scripthost"
+    ]
   },
   "ts-node": {
     "files": true
@@ -49,7 +79,12 @@
     "utils/**/*.ts",
     "tests/**/*.ts",
     "dummy/**/*.ts",
-    "jobs/**/*.ts"
+    "jobs/**/*.ts",
+    "branding/**/*.ts",
+    "branding/**/*.d.ts",
+    "branding/**/*.js"
   ],
-  "exclude": ["node_modules"]
+  "exclude": [
+    "node_modules"
+  ]
 }

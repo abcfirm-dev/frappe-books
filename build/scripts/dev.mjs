@@ -4,6 +4,7 @@ import { $ } from 'execa';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { getMainProcessCommonConfig } from './helpers.mjs';
+import { getBranding } from '../../branding/runtime.js';
 
 process.env['ELECTRON_DISABLE_SECURITY_WARNINGS'] = 'true';
 process.env['NODE_ENV'] = 'development';
@@ -25,13 +26,14 @@ const dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(dirname, '..', '..');
 const $$ = $({ stdio: 'inherit' });
 let isReload = false;
+const branding = getBranding();
 
 /**
  * @type {null | import('execa').ExecaChildProcess<string>}
  */
 let electronProcess = null;
 
-console.log(`running Frappe Books in dev mode\nroot: ${root}`);
+console.log(`running ${branding.productName} in dev mode\nroot: ${root}`);
 /**
  * @type {import('execa').ExecaChildProcess<string>}
  */

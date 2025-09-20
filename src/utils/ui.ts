@@ -26,6 +26,7 @@ import router from 'src/router';
 import { assertIsType } from 'utils/index';
 import { SelectFileOptions } from 'utils/types';
 import { RouteLocationRaw } from 'vue-router';
+import { resolveBrandCopy } from './branding';
 import { evaluateHidden } from './doc';
 import { showDialog, showToast } from './interactive';
 import { showSidebar } from './refs';
@@ -999,7 +1000,10 @@ export async function deleteDb(filePath: string) {
   } else if (error?.code === 'EPERM') {
     await showDialog({
       title: t`Cannot Delete`,
-      detail: t`Close Frappe Books and try manually.`,
+      detail: resolveBrandCopy(
+        'closeAndTryManual',
+        (tokens) => t`Close ${tokens.productName} and try manually.`
+      ),
       type: 'error',
     });
   } else if (error) {

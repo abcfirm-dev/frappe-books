@@ -34,6 +34,7 @@ export default () => {
         regional: path.resolve(__dirname, './regional'),
         reports: path.resolve(__dirname, './reports'),
         dummy: path.resolve(__dirname, './dummy'),
+        branding: path.resolve(__dirname, './branding'),
         fixtures: path.resolve(__dirname, './fixtures'),
       },
     },

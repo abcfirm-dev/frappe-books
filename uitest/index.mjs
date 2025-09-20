@@ -2,10 +2,12 @@ import path from 'path';
 import { _electron } from 'playwright';
 import { fileURLToPath } from 'url';
 import test from 'tape';
+import { getBranding } from '../branding/runtime.js';
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(dirname, '..');
 const appSourcePath = path.join(root, 'dist_electron', 'build', 'main.js');
+const branding = getBranding();
 
 (async function run() {
   const electronApp = await _electron.launch({ args: [appSourcePath] });
@@ -13,7 +15,7 @@ const appSourcePath = path.join(root, 'dist_electron', 'build', 'main.js');
   window.setDefaultTimeout(60_000);
 
   test('load app', async (t) => {
-    t.equal(await window.title(), 'Frappe Books', 'title matches');
+    t.equal(await window.title(), branding.productName, 'title matches');
 
     await new Promise((r) => window.once('load', () => r()));
     t.ok(true, 'window has loaded');
@@ -21,8 +23,8 @@ const appSourcePath = path.join(root, 'dist_electron', 'build', 'main.js');
 
   test('navigate to database selector', async (t) => {
     /**
-     * When running on local, Frappe Books will open
-     * the last selected database.
+     * When running locally, the branded app will open
+     * the last selected database automatically.
      */
     const changeDb = window.getByTestId('change-db');
     const createNew = window.getByTestId('create-new-file');

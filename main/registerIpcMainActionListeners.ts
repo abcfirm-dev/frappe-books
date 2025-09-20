@@ -10,6 +10,7 @@ import { autoUpdater } from 'electron-updater';
 import { constants } from 'fs';
 import fs from 'fs-extra';
 import path from 'path';
+import { getBranding } from 'branding/runtime.js';
 import { SelectFileOptions, SelectFileReturn } from 'utils/types';
 import databaseManager from '../backend/database/manager';
 import { emitMainProcessError } from '../backend/helpers';
@@ -31,6 +32,7 @@ import { sendAPIRequest } from './api';
 import { initScheduler } from './initSheduler';
 
 export default function registerIpcMainActionListeners(main: Main) {
+  const brand = getBranding();
   ipcMain.handle(IPC_ACTIONS.CHECK_DB_ACCESS, async (_, filePath: string) => {
     try {
       await fs.access(filePath, constants.W_OK | constants.R_OK);
@@ -55,7 +57,7 @@ export default function registerIpcMainActionListeners(main: Main) {
         root = 'dbs';
       }
 
-      const dbsPath = path.join(root, 'Frappe Books');
+      const dbsPath = path.join(root, brand.dbFolderName ?? brand.productName);
       const backupPath = path.join(dbsPath, 'backups');
       await fs.ensureDir(backupPath);
 

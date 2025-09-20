@@ -6,6 +6,7 @@ import Badge from './components/Badge.vue';
 import FeatherIcon from './components/FeatherIcon.vue';
 import { handleError, sendError } from './errorHandling';
 import { fyo } from './initFyo';
+import { getBranding } from './utils/branding';
 import { outsideClickDirective } from './renderer/helpers';
 import registerIpcRendererListeners from './renderer/registerIpcRendererListeners';
 import router from './router';
@@ -14,6 +15,9 @@ import { setLanguageMap } from './utils/language';
 
 // eslint-disable-next-line @typescript-eslint/no-floating-promises
 (async () => {
+  const brand = getBranding();
+  document.title = brand.productName;
+
   const language = fyo.config.get('language') as string;
   if (language) {
     await setLanguageMap(language);
@@ -48,6 +52,9 @@ import { setLanguageMap } from './utils/language';
       },
       platform() {
         return platformName;
+      },
+      branding() {
+        return getBranding();
       },
     },
     methods: {
